@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Problem{% endblock %}
+{% block page %}<div class="panel narrow"><h1>This did not work</h1><p style="margin:12px 0 18px">{{ message }}</p>
+<a class="btn" href="{{ url_for('dashboard.show') if g.user and g.user.role != 'customer' else url_for('website.home') }}">Go to the first page</a></div>{% endblock %}

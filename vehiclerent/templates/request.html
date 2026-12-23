@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "parts.html" import field, car, key %}
+{% block title %}{{ vehicle.make }} {{ vehicle.model }}{% endblock %}
+{% block page %}<div class="head"><h1>{{ vehicle.make }} {{ vehicle.model }}</h1><a href="{{ url_for('website.home', pickup=form.values.pickup|field_time, back=form.values.back|field_time) }}">Back to all vehicles</a></div>
+<div class="two"><form method="post" class="panel" novalidate>{{ key() }}
+<div class="drawing">{{ car(vehicle.type, vehicle.colour) }}</div>
+<p style="margin-bottom:18px">{{ vehicle.year }}, {{ vehicle.colour|lower }} {{ vehicle.type }}, {{ vehicle.gearbox|lower }} gearbox, {{ vehicle.seats }} seats.</p>
+{% if problem %}<p class="note problem" role="alert">{{ problem }} Choose other dates or another vehicle.</p>{% endif %}
+<div class="fields">{{ field(form, 'pickup', 'Pickup', 'datetime-local') }}{{ field(form, 'back', 'Return', 'datetime-local') }}
+{{ field(form, 'note', 'Note for the office (optional)', wide=true) }}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Send booking request</button><button class="btn plain" formmethod="get">Update the estimate</button></div></form>
+<div class="panel"><h2>Estimate</h2>{% if form.ok %}<div class="sums">
+<div><span>{{ vehicle.daily_rate|rs }} a day for {{ days }} day{{ 's' if days != 1 }}</span><span>{{ (vehicle.daily_rate * days)|rs }}</span></div>
+<div class="total"><span>Rental charge</span><span>{{ (vehicle.daily_rate * days)|rs }}</span></div></div>
+<p style="margin-top:12px">Refundable deposit at pickup: {{ vehicle.deposit|rs }}</p>
+<p class="soft" style="margin-top:12px">Every 24 hours that starts counts as one day. The office confirms your request before you pay.</p>
+{% else %}<p>Enter the pickup and return to see the price.</p>{% endif %}</div></div>{% endblock %}

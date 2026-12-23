@@ -1,0 +1,52 @@
+{# Small pieces used on many pages #}
+{% macro key() %}<input type="hidden" name="form_key" value="{{ form_key() }}">{% endmacro %}
+
+{% macro field(form, name, label, type='text', wide=false, hint='', value=none) %}
+{% set wrong = form.errors.get(name) %}
+<div class="field{{ ' wide' if wide }}{{ ' wrong' if wrong }}">
+  <label for="{{ name }}">{{ label }}</label>
+  {% set v = value if value is not none else form.values.get(name) %}
+  {% if type == 'area' %}<textarea id="{{ name }}" name="{{ name }}"{% if wrong %} aria-invalid="true" aria-describedby="{{ name }}-wrong"{% endif %}>{{ v if v is not none else '' }}</textarea>
+  {% else %}<input id="{{ name }}" name="{{ name }}" type="{{ type }}"{% if type == 'number' %} inputmode="numeric" step="1"{% endif %} value="{{ (v|field_time if type == 'datetime-local' else (v if v is not none else '')) if type != 'password' }}"{% if wrong %} aria-invalid="true" aria-describedby="{{ name }}-wrong"{% endif %}{% if type == 'password' %} autocomplete="{{ 'new-password' if hint else 'current-password' }}"{% endif %}>{% endif %}
+  {% if wrong %}<p class="bad" id="{{ name }}-wrong">{{ wrong }}</p>{% elif hint %}<p class="hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{# options: a list of words, or of (value, words) #}
+{% macro pick(form, name, label, options, first='', wide=false, hint='') %}
+{% set wrong = form.errors.get(name) %}
+<div class="field{{ ' wide' if wide }}{{ ' wrong' if wrong }}">
+  <label for="{{ name }}">{{ label }}</label>
+  <select id="{{ name }}" name="{{ name }}"{% if wrong %} aria-invalid="true" aria-describedby="{{ name }}-wrong"{% endif %}>
+    {% if first %}<option value="">{{ first }}</option>{% endif %}
+    {% for o in options %}{% set v, words = (o, o) if o is string else o %}<option value="{{ v }}"{{ ' selected' if form.values.get(name)|string == v|string }}>{{ words }}</option>{% endfor %}
+  </select>
+  {% if wrong %}<p class="bad" id="{{ name }}-wrong">{{ wrong }}</p>{% elif hint %}<p class="hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro state(word) %}{% set looks = {'Under Maintenance': 'Workshop', 'In progress': 'Workshop', 'Overdue': 'Late'} %}<span class="state {{ looks.get(word, word) }}"><i></i>{{ word }}</span>{% endmacro %}
+
+{% macro plate(v, big=false) %}<span class="plate{{ ' big' if big }}">{{ v.reg_no }}</span>{% endmacro %}
+
+{% macro sums(money) %}
+<div class="sums">
+  <div><span>Rental charge</span><span>{{ money.rental|rs }}</span></div>
+  {% if money.extra %}<div><span>Extra charges</span><span>{{ money.extra|rs }}</span></div>{% endif %}
+  <div><span>Paid</span><span>{{ money.paid|rs }}</span></div>
+  <div class="total"><span>{{ 'To give back' if money.balance < 0 else 'Balance due' }}</span><span>{{ money.balance|abs|rs }}</span></div>
+</div>
+<p class="soft" style="margin-top:10px">Refundable deposit: {{ money.deposit|rs }}. {% if money.held %}{{ money.held|rs }} is held now.{% else %}None is held now.{% endif %}</p>
+{% endmacro %}
+
+{# Side view of a vehicle in its own colour #}
+{% macro car(type, colour) %}
+{% set paint = {'White': '#f7f9f7', 'Silver': '#b9c2c0', 'Grey': '#7c8785', 'Black': '#2e3533', 'Red': '#b3382c', 'Blue': '#2f6690'}[colour] %}
+{% set body, glass, back = {
+  'Sedan': ('M14 74 Q12 57 30 53 L70 48 Q92 26 118 25 L146 25 Q166 26 184 47 L212 51 Q228 54 227 74 Z', 'M80 47 Q96 32 116 31 L121 31 V47 Z M127 31 H145 Q160 32 172 47 H127 Z', 184),
+  'Hatchback': ('M18 74 Q16 57 32 53 L66 48 Q86 24 112 23 L176 23 Q196 26 206 49 Q216 53 215 74 Z', 'M77 47 Q92 30 112 29 H122 V47 Z M129 29 H172 Q186 31 193 47 H129 Z', 178),
+  'SUV': ('M14 74 V55 Q15 49 28 47 L66 43 L88 20 Q91 17 98 17 H196 Q206 17 211 30 L220 47 Q224 51 224 74 Z', 'M77 42 L94 24 H122 V42 Z M129 24 H166 V42 H129 Z M173 24 H196 Q202 25 207 42 H173 Z', 184),
+  'Van': ('M14 74 V52 Q16 44 30 40 L52 16 Q56 11 64 11 H214 Q224 11 225 22 V74 Z', 'M42 39 L60 18 H84 V39 Z M91 18 H130 V39 H91 Z M137 18 H176 V39 H137 Z M183 18 H214 V39 H183 Z', 188),
+  'Pickup': ('M14 74 V55 Q15 49 28 47 L64 43 L84 20 Q87 17 94 17 H136 Q144 17 146 24 L150 45 H226 V74 Z', 'M75 42 L90 24 H108 V42 Z M114 24 H134 Q139 25 142 42 H114 Z', 188)}[type] %}
+<svg viewBox="0 0 240 96" aria-hidden="true"><rect x="6" y="88" width="228" height="4" rx="2" fill="#c9d2ca"/><path d="{{ body }}" fill="{{ paint }}" stroke="#17211c" stroke-width="3" stroke-linejoin="round"/><path d="{{ glass }}" fill="#d3e4e0" stroke="#17211c" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="56" width="10" height="6" rx="2" fill="#ffcf33" stroke="#17211c" stroke-width="1.5"/>{% for x in (58, back) %}<circle cx="{{ x }}" cy="75" r="14" fill="#17211c"/><circle cx="{{ x }}" cy="75" r="6" fill="#c9d2ca"/>{% endfor %}</svg>
+{% endmacro %}

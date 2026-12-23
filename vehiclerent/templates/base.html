@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - VehicleRent</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+{% set in_office = g.user and g.user.role != 'customer' %}
+<body class="{{ 'office-page' if in_office else 'public' }}">
+<a class="skip" href="#page">Skip to the page</a>
+{% macro logout() %}<form method="post" action="{{ url_for('accounts.logout') }}"><input type="hidden" name="form_key" value="{{ form_key() }}"><button class="linkish">Sign out</button></form>{% endmacro %}
+{% if in_office %}
+<div class="office">
+  <header class="menu"><div class="hold">
+    <a class="brand" href="{{ url_for('dashboard.show') }}">VehicleRent</a>
+    <nav aria-label="Main">
+      {% set items = [('dashboard.show', 'Dashboard', 'dashboard'), ('bookings.bookings', 'Bookings', 'bookings'), ('rentals.active', 'Vehicles out', 'rentals'),
+                      ('fleet.vehicles', 'Vehicles', 'fleet'), ('customers.customers', 'Customers', 'customers'), ('payments.payments', 'Payments', 'payments'),
+                      ('expenses.expenses', 'Expenses', 'expenses'), ('maintenance.work_list', 'Maintenance', 'maintenance')] %}
+      {% if g.user.role == 'owner' %}{% set items = items + [('reports.finance', 'Reports', 'reports'), ('accounts.users', 'Staff accounts', 'accounts')] %}{% endif %}
+      {% for page, label, part in items %}
+      <a href="{{ url_for(page) }}"{% if request.blueprint == part %} class="here" aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="who"><span>{{ g.user.full_name }}</span>{{ logout() }}</div>
+  </div></header>
+  <main id="page">{% block messages %}{% for kind, text in get_flashed_messages(with_categories=true) %}<p class="note {{ kind }}" role="status">{{ text }}</p>{% endfor %}{% endblock %}
+{{ self.page() }}</main>
+</div>
+{% else %}
+<header class="topbar"><div class="inside">
+  <a class="brand" href="{{ url_for('website.home') }}">VehicleRent</a>
+  <a href="{{ url_for('website.home') }}">Find a vehicle</a>
+  {% if g.user %}<a href="{{ url_for('website.my_bookings') }}">My bookings</a>{{ logout() }}
+  {% else %}<a href="{{ url_for('accounts.register') }}">Create account</a><a href="{{ url_for('accounts.login') }}">Sign in</a>{% endif %}
+</div></header>
+<main id="page">{% for kind, text in get_flashed_messages(with_categories=true) %}<p class="note {{ kind }}" role="status">{{ text }}</p>{% endfor %}
+{{ self.page() }}</main>
+{% endif %}
+{% if false %}{% block page %}{% endblock %}{% endif %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Receipt {{ p.receipt_no }}{% endblock %}
+{% block page %}<div class="head noprint"><a href="{{ url_for('website.my_booking', booking_id=p.booking_id) if g.user.role == 'customer' else url_for('bookings.booking', booking_id=p.booking_id) }}">Back to {{ p.ref }}</a><button class="btn" onclick="print()">Print receipt</button></div>
+<article class="paper"><div class="head"><h1>VehicleRent payment receipt</h1><span class="strong">{{ p.receipt_no }}</span></div>
+<dl class="facts"><dt>Date</dt><dd>{{ p.paid_at|time }}</dd><dt>Customer</dt><dd>{{ p.name }}, {{ p.phone }}</dd><dt>Booking</dt><dd>{{ p.ref }}, {{ p.make }} {{ p.model }}, {{ p.reg_no }}</dd><dt>Payment for</dt><dd>{{ p.kind }}</dd><dt>Method</dt><dd>{{ p.method }}{% if p.reference %}, reference {{ p.reference }}{% endif %}</dd><dt>Recorded by</dt><dd>{{ p.full_name or 'Online' }}</dd></dl>
+<div class="sums" style="margin-top:22px"><div class="total"><span>{{ 'Amount given back' if 'refund' in p.kind else 'Amount received' }}</span><span>{{ p.amount|rs }}</span></div>
+<div><span>Rental paid so far</span><span>{{ money.paid|rs }}</span></div><div><span>Balance due now</span><span>{{ [money.balance, 0]|max|rs }}</span></div></div></article>{% endblock %}

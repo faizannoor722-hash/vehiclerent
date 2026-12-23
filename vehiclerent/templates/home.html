@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, car %}
+{% block title %}Find a vehicle{% endblock %}
+{% block page %}
+<section class="sign"><div class="edge"><h1>Rent a vehicle in Lahore</h1>
+<form method="get" novalidate>
+{{ field(form, 'pickup', 'Pickup', 'datetime-local') }}
+{{ field(form, 'back', 'Return', 'datetime-local') }}
+<div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">Any type</option>{% for t in types %}<option{{ ' selected' if t == kind }}>{{ t }}</option>{% endfor %}</select></div>
+<button class="btn yellow">Show vehicles</button>
+</form></div></section>
+{% if form.ok %}
+<div class="head"><h2>{{ vehicles|length }} vehicle{{ 's are' if vehicles|length != 1 else ' is' }} free for {{ 'these ' ~ days ~ ' days' if days != 1 else 'this day' }}</h2></div>
+{% if vehicles %}<div class="cars">{% for v in vehicles %}
+<article class="car-card">{{ car(v.type, v.colour) }}
+<div><h2>{{ v.make }} {{ v.model }}</h2><p class="soft">{{ v.year }}, {{ v.type }}, {{ v.gearbox|lower }}, {{ v.seats }} seats</p></div>
+<div class="price"><div><b>{{ (v.daily_rate * days)|rs }}</b><span class="soft">{{ v.daily_rate|rs }} a day</span></div>
+<a class="btn" href="{{ url_for('website.ask', vehicle_id=v.id, pickup=form.values.pickup, back=form.values.back) }}" aria-label="Choose {{ v.make }} {{ v.model }}">Choose</a></div></article>{% endfor %}</div>
+{% else %}<div class="panel"><p>No vehicle of this type is free for the whole time. Try other dates or another type.</p></div>{% endif %}
+{% endif %}{% endblock %}

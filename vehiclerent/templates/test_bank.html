@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "parts.html" import key %}
+{% block title %}Test payment{% endblock %}
+{% block page %}<div class="panel small"><h1 style="margin-bottom:8px">Test payment page</h1>
+<p>This page takes the place of a payment provider. No card is needed and no money moves.</p>
+<div class="sums" style="margin:20px 0"><div><span>Booking</span><span>{{ p.ref }}</span></div><div><span>Vehicle</span><span>{{ p.make }} {{ p.model }}</span></div><div class="total"><span>Amount</span><span>{{ p.amount|rs }}</span></div></div>
+<form method="post" class="actions">{{ key() }}<button class="btn" name="answer" value="approve">Approve</button><button class="btn plain" name="answer" value="decline">Decline</button></form></div>{% endblock %}

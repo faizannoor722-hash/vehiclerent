@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "parts.html" import state, sums, car, key, plate %}
+{% block title %}{{ b.ref }}{% endblock %}
+{% block page %}<div class="head"><h1>Booking {{ b.ref }}</h1><a href="{{ url_for('website.my_bookings') }}">All my bookings</a></div>
+<div class="two"><div class="panel"><div class="drawing">{{ car(b.type, b.colour) }}</div>
+<h2>{{ {'Requested': 'Waiting for the office to confirm', 'Confirmed': 'Your booking is confirmed', 'Active': 'You have this vehicle now', 'Completed': 'This rental is finished', 'Cancelled': 'This booking is cancelled'}[b.status] }}</h2>
+<dl class="facts"><dt>Status</dt><dd>{{ state(b.status) }}</dd><dt>Vehicle</dt><dd>{{ b.make }} {{ b.model }}, {{ b.year }}</dd>
+{% if b.status in ('Confirmed', 'Active', 'Completed') %}<dt>Number</dt><dd>{{ plate(b) }}</dd>{% endif %}
+<dt>Pickup</dt><dd>{{ b.pickup_at|time }}</dd><dt>Return</dt><dd>{{ b.return_at|time }}</dd><dt>Length</dt><dd>{{ b.days }} day{{ 's' if b.days != 1 }} at {{ b.daily_rate|rs }} a day</dd>
+{% if b.note %}<dt>Your note</dt><dd>{{ b.note }}</dd>{% endif %}{% if b.cancel_reason %}<dt>Reason</dt><dd>{{ b.cancel_reason }}</dd>{% endif %}</dl>
+{% if b.status == 'Confirmed' %}<p style="margin-top:14px">Bring your CNIC and driving licence at pickup.</p>{% endif %}
+{% if b.status == 'Requested' %}<form method="post" action="{{ url_for('website.cancel_request', booking_id=b.id) }}" style="margin-top:18px">{{ key() }}<button class="btn plain">Cancel this request</button></form>{% endif %}</div>
+<div class="stack"><div class="panel"><h2>Payment</h2>{{ sums(money) }}
+{% for c in charges %}<p style="margin-top:8px">{{ c.kind }}, {{ c.amount|rs }}: {{ c.reason }}</p>{% endfor %}
+{% if can_pay %}<form method="post" action="{{ url_for('website.pay', booking_id=b.id) }}" style="margin-top:16px">{{ key() }}<button class="btn">Pay {{ can_pay|rs }} online</button></form>{% elif b.status == 'Requested' %}<p style="margin-top:12px">You can pay after the office confirms.</p>{% endif %}</div>
+{% if payments %}<div class="panel"><h2>Payments made</h2><ul class="lines">{% for p in payments %}<li>{{ p.kind }}, {{ p.amount|rs }}, {{ p.paid_at|date }}<br>{% if p.status == 'Successful' %}<a href="{{ url_for('payments.receipt', payment_id=p.id) }}">Receipt {{ p.receipt_no }}</a>{% else %}{{ state('Failed') }}{% endif %}</li>{% endfor %}</ul></div>{% endif %}</div></div>{% endblock %}

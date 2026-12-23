@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "parts.html" import field, key %}
+{% block title %}Create account{% endblock %}
+{% block page %}<div class="narrow" style="margin:0 auto"><div class="head"><h1>Create a customer account</h1></div>
+<form method="post" class="panel" novalidate>{{ key() }}<div class="fields">
+{{ field(form, 'name', 'Full name') }}
+{{ field(form, 'phone', 'Mobile number', 'tel', hint='Like 03001234567') }}
+{{ field(form, 'cnic', 'CNIC', hint='Like 35202-1234567-1') }}
+{{ field(form, 'licence_no', 'Driving licence number') }}
+{{ field(form, 'email', 'Email (optional)', 'email') }}
+{{ field(form, 'address', 'Address (optional)') }}
+{{ field(form, 'username', 'Username', hint='4 to 20 letters or numbers') }}
+{{ field(form, 'password', 'Password', 'password', hint='At least 8 characters with a letter and a number') }}
+</div><div class="actions" style="margin-top:20px"><button class="btn">Create account</button><a href="{{ url_for('accounts.login') }}">I already have an account</a></div></form></div>{% endblock %}
