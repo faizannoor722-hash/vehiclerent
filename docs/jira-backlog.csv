@@ -1,0 +1,534 @@
+Issue ID,Issue Type,Parent,Summary,Description,Priority,Story Points,Labels,Status
+1,Epic,,User Authentication and Access Control,,High,,,Done
+2,Story,1,UA-01 Sign in with username and password,"As a user, I want to sign in with my username and password, so that only authorized people can open business records.
+
+Requirement FR-001: The system shall require users to authenticate using valid login credentials before accessing restricted functions.
+
+Acceptance criteria:
+- Display username and password fields.
+- Verify submitted credentials.
+- Grant access only when credentials are valid.
+- Display a clear error when authentication fails.",High,3,functional,Done
+3,Story,1,UA-02 Permissions for each role,"As a business owner, I want to give the owner and staff different permissions, so that staff cannot open owner functions.
+
+Requirement FR-002: The system shall support role-based access for the business owner and rental employees.
+
+Acceptance criteria:
+- Store a role for each user account.
+- Apply permissions according to the assigned role.
+- Prevent users from opening restricted functions.
+- Allow the owner or authorized administrator to review roles.",High,5,functional,Done
+4,Story,1,UA-03 Manage employee accounts,"As a business owner, I want to create, change and deactivate employee accounts, so that only current employees can sign in.
+
+Requirement FR-003: The system shall allow an authorized owner or administrator to create, update, and deactivate employee accounts.
+
+Acceptance criteria:
+- Provide fields for required user details.
+- Validate required information before saving.
+- Save changes to the user record.
+- Prevent a deactivated account from signing in.",Medium,3,functional,Done
+5,Story,1,UA-04 Sign out,"As a user, I want to sign out, so that nobody else can use my session.
+
+Requirement FR-004: The system shall allow an authenticated user to log out and terminate the active session.
+
+Acceptance criteria:
+- Provide a logout option.
+- End the active session after logout.
+- Redirect the user to the login page.
+- Require authentication before restricted pages can be opened again.",High,1,functional,Done
+6,Epic,,Vehicle and Fleet Management,,High,,,Done
+7,Story,6,VF-01 Add a vehicle,"As a business owner, I want to add a vehicle with its details, so that it can be rented and managed.
+
+Requirement FR-005: The system shall allow authorized users to add vehicle records containing the information required to identify and manage each rental vehicle.
+
+Acceptance criteria:
+- Capture vehicle registration or fleet ID, make, model, vehicle type, and relevant details.
+- Validate mandatory fields.
+- Prevent duplicate vehicle identifiers.
+- Save the record and display confirmation.",High,3,functional,Done
+8,Story,6,"VF-02 Search, view and edit vehicles","As a staff member, I want to search and view vehicles, and the owner to edit them, so that we always work with current details.
+
+Requirement FR-006: The system shall allow authorized users to edit, search, filter, and view vehicle information.
+
+Acceptance criteria:
+- Display saved vehicle records.
+- Search by registration, fleet ID, make, or model.
+- Filter by vehicle type or status.
+- Display the selected vehicle's current details.",High,5,functional,Done
+9,Story,6,VF-03 Set rental rates,"As a business owner, I want to set the daily rate of each vehicle, so that estimates use the correct price.
+
+Requirement FR-007: The system shall allow authorized users to define and update rental rates for each vehicle or vehicle category.
+
+Acceptance criteria:
+- Provide rate fields and applicable rate period.
+- Validate that a rate is a non-negative amount.
+- Save the current rate.
+- Use the applicable rate when preparing a rental estimate.",High,2,functional,Done
+10,Story,6,VF-04 See vehicle status,"As a staff member, I want to see the current status of every vehicle, so that I know what can be rented.
+
+Requirement FR-008: The system shall display the current operational status of each vehicle.
+
+Acceptance criteria:
+- Support statuses such as Available, Reserved, Rented, Under Maintenance, and Unavailable.
+- Show the status in vehicle search results.
+- Show relevant booking or maintenance details to authorized users.",High,3,functional,Done
+11,Story,6,VF-05 Check availability for dates,"As a customer, I want to see only vehicles that are free for my dates, so that I do not choose one that is already booked.
+
+Requirement FR-009: The system shall calculate vehicle availability for a requested rental period using existing confirmed bookings and maintenance restrictions.
+
+Acceptance criteria:
+- Accept pickup and return dates or times.
+- Check the requested period against existing reservations and active rentals.
+- Exclude vehicles under maintenance or other restrictions.
+- Display only vehicles available for the complete period.",High,8,functional,Done
+12,Story,6,VF-06 Update status automatically,"As a staff member, I want to have vehicle status change after each booking, rental, return and repair, so that I do not have to update it by hand.
+
+Requirement FR-010: The system shall update vehicle status when a booking is confirmed, a rental starts, a vehicle is returned, or maintenance is registered or completed.
+
+Acceptance criteria:
+- Apply the appropriate status after each relevant event.
+- Prevent a maintenance-restricted vehicle from being offered as available.
+- Restore availability only when no booking or maintenance restriction applies.
+- Save the status change in the database.",High,5,functional,Done
+13,Epic,,Customer Management,,High,,,Done
+14,Story,13,CM-01 Register a customer,"As a staff member, I want to save a customer’s contact, CNIC and licence details, so that we can rent a vehicle to them.
+
+Requirement FR-011: The system shall allow authorized users to register customer information required for vehicle rental.
+
+Acceptance criteria:
+- Capture customer name and contact information.
+- Allow required identity or driving-licence details to be recorded according to business policy.
+- Validate mandatory fields.
+- Save the customer profile.",High,3,functional,Done
+15,Story,13,CM-02 Search and update customers,"As a staff member, I want to find and update a customer record, so that the details stay correct.
+
+Requirement FR-012: The system shall allow authorized users to search, view, and update customer records.
+
+Acceptance criteria:
+- Search by customer name, phone number, or customer ID.
+- Display matching records.
+- Allow permitted fields to be updated.
+- Save validated changes.",High,3,functional,Done
+16,Story,13,CM-03 Link bookings to customers,"As a staff member, I want to have every booking and agreement linked to a customer, so that we know who has each vehicle.
+
+Requirement FR-013: The system shall associate each reservation and rental agreement with a customer record.
+
+Acceptance criteria:
+- Require a customer to be selected or registered before a booking is confirmed.
+- Display the associated customer on the booking record.
+- Retain the relationship when the rental is completed.",High,2,functional,Done
+17,Story,13,CM-04 View rental history,"As a staff member, I want to see a customer’s past rentals and balances, so that I can answer questions quickly.
+
+Requirement FR-014: The system shall maintain a customer rental history for authorized users.
+
+Acceptance criteria:
+- Display previous bookings and completed rentals for the selected customer.
+- Show vehicle, rental period, booking status, and relevant payment summary.
+- Restrict access to users with the required permission.",Medium,3,functional,Done
+18,Epic,,Reservation and Booking Management,,High,,,Done
+19,Story,18,RB-01 Request a booking,"As a customer, I want to send a booking request with my dates, so that the office can reserve the vehicle for me.
+
+Requirement FR-015: The system shall allow authorized users or customers through the booking interface to submit a vehicle reservation request.
+
+Acceptance criteria:
+- Select a vehicle or vehicle category.
+- Enter pickup and return dates or times.
+- Provide or select customer details.
+- Validate required booking information before submission.",High,5,functional,Done
+20,Story,18,RB-02 Check before confirming,"As a staff member, I want to have the whole period checked before a booking is confirmed, so that I never promise a vehicle that is not free.
+
+Requirement FR-016: The system shall check the selected vehicle's availability for the complete requested rental period before confirming a reservation.
+
+Acceptance criteria:
+- Compare the requested period with existing confirmed bookings and active rentals.
+- Check maintenance and unavailable status.
+- Reject a conflicting request.
+- Display the reason when the vehicle cannot be reserved.",High,5,functional,Done
+21,Story,18,RB-03 Prevent double booking,"As a business owner, I want to have overlapping bookings for one vehicle rejected, so that customers are not disappointed.
+
+Requirement FR-017: The system shall prevent two confirmed reservations from assigning the same vehicle for overlapping rental periods.
+
+Acceptance criteria:
+- Validate availability again at confirmation time.
+- Prevent confirmation if another booking has reserved any overlapping period.
+- Save the confirmed assignment only after validation succeeds.",High,8,functional,Done
+22,Story,18,RB-04 Estimate the rental charge,"As a customer, I want to see the estimated charge and deposit, so that I know the cost before I book.
+
+Requirement FR-018: The system shall calculate an estimated rental fee using the selected vehicle's rental rate and requested rental duration.
+
+Acceptance criteria:
+- Read the applicable rental rate.
+- Calculate the rental duration using the configured billing rule.
+- Display the estimated charge before confirmation.
+- Show any separately configured fees or deposits.",High,3,functional,Done
+23,Story,18,"RB-05 Confirm, change, search and cancel","As a staff member, I want to confirm, change, search and cancel bookings, so that bookings match what the customer wants.
+
+Requirement FR-019: The system shall allow authorized users to confirm, modify, search, or cancel reservations according to their permissions.
+
+Acceptance criteria:
+- Assign a unique booking reference.
+- Record the current booking status.
+- Validate availability when the vehicle or dates are changed.
+- Save cancellation or modification details.",High,5,functional,Done
+24,Story,18,RB-06 Keep booking details,"As a staff member, I want to open a booking by its reference, so that I can see all its details in one place.
+
+Requirement FR-020: The system shall maintain reservation information, including the vehicle, customer, rental period, estimated charges, and booking status.
+
+Acceptance criteria:
+- Store all required booking fields.
+- Retrieve the booking by its reference number.
+- Display the correct booking details to authorized users.",High,2,functional,Done
+25,Story,18,RB-07 Show booking confirmation,"As a customer, I want to see my confirmed booking and what I have to pay, so that I know when to collect the vehicle.
+
+Requirement FR-021: The system shall provide booking confirmation details after a reservation is successfully confirmed.
+
+Acceptance criteria:
+- Display the booking reference and rental details.
+- Include pickup and return information.
+- Provide the estimated or agreed payment details.
+- Make confirmation information available to the customer and authorized staff.",Medium,3,functional,Done
+26,Epic,,"Rental Agreements, Handover and Returns",,High,,,Done
+27,Story,26,RR-01 Create a rental agreement,"As a staff member, I want to make an agreement from a confirmed booking, so that the terms are recorded before handover.
+
+Requirement FR-022: The system shall allow authorized users to create a rental agreement from a confirmed reservation.
+
+Acceptance criteria:
+- Link the agreement to the relevant booking, vehicle, and customer.
+- Include agreed rental dates, rate, and payment terms.
+- Assign a unique agreement reference.
+- Save the agreement record.",High,3,functional,Done
+28,Story,26,RR-02 Record the handover,"As a staff member, I want to record time, odometer, fuel and condition at handover, so that we can compare them at return.
+
+Requirement FR-023: The system shall allow staff to record vehicle handover information when a rental begins.
+
+Acceptance criteria:
+- Record handover date and time.
+- Record odometer or mileage and fuel level when applicable.
+- Record visible vehicle condition or damage notes.
+- Link the handover record to the rental agreement.",High,3,functional,Done
+29,Story,26,RR-03 Show expected and late returns,"As a staff member, I want to see when each vehicle is due and which are late, so that I can call the customer in time.
+
+Requirement FR-024: The system shall display the expected vehicle return date and time for an active rental.
+
+Acceptance criteria:
+- Retrieve the agreed return date and time.
+- Show the information in the active-rental record.
+- Identify rentals whose expected return time has passed.",High,3,functional,Done
+30,Story,26,RR-04 Record the return,"As a staff member, I want to record time, odometer, fuel and condition at return, so that the rental is completed properly.
+
+Requirement FR-025: The system shall allow staff to record the completion of a vehicle return.
+
+Acceptance criteria:
+- Record actual return date and time.
+- Record return mileage, fuel level, and vehicle condition when applicable.
+- Record damage or other return observations.
+- Save the completed return information.",High,3,functional,Done
+31,Story,26,RR-05 Add return charges,"As a staff member, I want to add late or damage charges with a reason, so that the final account is fair and clear.
+
+Requirement FR-026: The system shall calculate or record additional charges identified during vehicle return, including approved late-return or damage charges.
+
+Acceptance criteria:
+- Display the agreed rental period and actual return time.
+- Allow authorized users to enter approved additional charges.
+- Include the charges in the final rental account.
+- Retain a reason or note for each additional charge.",Medium,3,functional,Done
+32,Story,26,RR-06 Update status after return,"As a staff member, I want to have the rental and vehicle status updated after a return, so that the vehicle can be rented again or repaired.
+
+Requirement FR-027: The system shall update the rental and vehicle status after a return is completed.
+
+Acceptance criteria:
+- Mark the rental as Returned or Completed.
+- Set the vehicle to Available only when no maintenance restriction applies.
+- Otherwise set the vehicle to Under Maintenance or Unavailable.
+- Save the status changes.",High,2,functional,Done
+33,Epic,,Payment and Expense Management,,High,,,In Progress
+34,Story,33,PE-01 Record payments and deposits,"As a staff member, I want to record payments and deposits for a booking, so that we know what has been received.
+
+Requirement FR-028: The system shall allow authorized users to record rental payments and deposits against a booking or rental agreement.
+
+Acceptance criteria:
+- Select the linked booking or rental.
+- Enter amount, payment date, method, and reference when available.
+- Validate the amount and required fields.
+- Save the payment record.",High,3,functional,Done
+35,Story,33,PE-02 Calculate the balance,"As a staff member, I want to see the total, paid amount and balance, so that I collect the correct amount.
+
+Requirement FR-029: The system shall calculate the total rental charge, amount paid, and outstanding balance for each rental.
+
+Acceptance criteria:
+- Use the agreed rental charges and approved additional charges.
+- Sum recorded payments.
+- Display the outstanding amount.
+- Update the balance after a new payment is recorded.",High,3,functional,Done
+36,Story,33,PE-03 Pay online,"As a customer, I want to pay for my booking online, so that I do not have to visit the office to pay.
+
+Requirement FR-030: The system shall support communication with a configured external payment processing system for electronic payments.
+
+Acceptance criteria:
+- Send the required payment request through the configured provider interface.
+- Receive a transaction result or reference.
+- Record successful and failed results appropriately.
+- Do not mark a payment as successful without a confirmed provider response.",Medium,8,functional,In Progress
+37,Story,33,PE-04 Payment receipt,"As a customer, I want to get a receipt for each payment, so that I have proof of payment.
+
+Requirement FR-031: The system shall generate or display a payment receipt for a recorded payment.
+
+Acceptance criteria:
+- Include receipt number, date, customer, rental reference, amount, and method.
+- Show the updated paid and outstanding amount.
+- Allow an authorized user to print or provide the receipt.",High,2,functional,Done
+38,Story,33,PE-05 Record business expenses,"As a staff member, I want to record expenses with category, amount and date, so that costs are included in reports.
+
+Requirement FR-032: The system shall allow authorized users to record business expenses, including vehicle servicing, repairs, and other operating costs.
+
+Acceptance criteria:
+- Enter expense description, category, amount, and date.
+- Link an expense to a vehicle or maintenance record when applicable.
+- Validate and save the expense.
+- Make the expense available for financial reports.",High,3,functional,Done
+39,Story,33,PE-06 Search payment and expense history,"As a staff member, I want to search payments and expenses, so that I can find any past record.
+
+Requirement FR-033: The system shall maintain payment and expense histories for review by authorized users.
+
+Acceptance criteria:
+- Display saved payment and expense records.
+- Allow search or filtering by date, reference, vehicle, or category where relevant.
+- Display the correct record details.",Medium,3,functional,Done
+40,Story,33,PE-07 Include records in financial totals,"As a business owner, I want to have income and expenses included in the totals, so that profit or loss is correct.
+
+Requirement FR-034: The system shall include recorded rental income and business expenses in the relevant financial summaries.
+
+Acceptance criteria:
+- Use completed and recorded transaction data.
+- Include approved maintenance and operating expenses.
+- Display totals for the selected reporting period.
+- Apply the defined profit/loss calculation consistently.",High,3,functional,Done
+41,Epic,,Vehicle Maintenance Management,,High,,,Done
+42,Story,41,VM-01 Create maintenance records,"As a staff member, I want to record servicing and repair work for a vehicle, so that the work and its cost are not forgotten.
+
+Requirement FR-035: The system shall allow authorized users to create maintenance and repair records for rental vehicles.
+
+Acceptance criteria:
+- Select the relevant vehicle.
+- Enter maintenance type, description, service provider, and date.
+- Record estimated or actual cost when known.
+- Save the maintenance record.",High,3,functional,Done
+43,Story,41,VM-02 Block a vehicle for maintenance,"As a staff member, I want to mark a vehicle as under maintenance, so that it is not offered to customers.
+
+Requirement FR-036: The system shall allow authorized users to mark a vehicle as unavailable when maintenance or repair is required.
+
+Acceptance criteria:
+- Record the maintenance restriction and expected service period where available.
+- Change vehicle status to Under Maintenance or Unavailable.
+- Exclude the vehicle from availability results during the restriction.",High,3,functional,Done
+44,Story,41,VM-03 Complete maintenance,"As a staff member, I want to record when maintenance is completed, so that the vehicle can be rented again.
+
+Requirement FR-037: The system shall allow authorized users to update maintenance status when servicing or repair is completed.
+
+Acceptance criteria:
+- Record completion date and service details.
+- Update the maintenance record.
+- Return the vehicle to Available only if no other booking or restriction applies.",High,2,functional,Done
+45,Story,41,VM-04 View maintenance history,"As a staff member, I want to see the maintenance history of a vehicle, so that we know its condition.
+
+Requirement FR-038: The system shall maintain a maintenance history for each vehicle.
+
+Acceptance criteria:
+- Display previous maintenance and repair records.
+- Include service date, description, provider, and cost when recorded.
+- Allow authorized users to retrieve the history by vehicle.",Medium,2,functional,Done
+46,Story,41,VM-05 Maintenance alerts,"As a staff member, I want to be alerted about due and overdue maintenance, so that vehicles are serviced on time.
+
+Requirement FR-039: The system shall notify or visibly alert authorized users about scheduled or overdue maintenance.
+
+Acceptance criteria:
+- Display maintenance due information based on saved schedules.
+- Identify overdue service records.
+- Show the related vehicle and maintenance details.",Medium,3,functional,Done
+47,Epic,,Dashboard and Business Reports,,High,,,Done
+48,Story,47,DR-01 Business dashboard,"As a business owner, I want to see vehicles, bookings, returns and maintenance on one page, so that I know what needs attention today.
+
+Requirement FR-040: The system shall provide a dashboard summarizing important rental business information.
+
+Acceptance criteria:
+- Display vehicle availability and status totals.
+- Display current bookings and active rentals.
+- Display upcoming and overdue returns.
+- Display pending maintenance and relevant financial summaries.",High,8,functional,Done
+49,Story,47,DR-02 Revenue reports,"As a business owner, I want to see revenue for a month or a year, so that I can follow the business.
+
+Requirement FR-041: The system shall generate monthly and yearly rental revenue reports.
+
+Acceptance criteria:
+- Allow selection of a month or year.
+- Calculate rental revenue from recorded rental transactions.
+- Display the correct reporting period.
+- Present results in a readable table or graph.",High,5,functional,Done
+50,Story,47,DR-03 Expense and profit reports,"As a business owner, I want to see expenses and profit or loss, so that I can make better decisions.
+
+Requirement FR-042: The system shall generate monthly and yearly expense and profit/loss summaries.
+
+Acceptance criteria:
+- Calculate recorded business expenses for the selected period.
+- Calculate profit or loss using the defined financial formula.
+- Display the results through graphs or summaries.
+- Use the same source records as the transaction modules.",High,5,functional,Done
+51,Story,47,DR-04 Lists of records,"As a business owner, I want to see lists of bookings, rentals, vehicles, payments and maintenance for chosen dates, so that I can check the details.
+
+Requirement FR-043: The system shall allow authorized users to review booking, rental, vehicle, payment, and maintenance reports.
+
+Acceptance criteria:
+- Provide appropriate report categories.
+- Allow selection of a relevant reporting period or filter.
+- Display records that match the selected criteria.",Medium,3,functional,Done
+52,Story,47,DR-05 Print and export,"As a business owner, I want to print or download reports and documents, so that I can share and keep them.
+
+Requirement FR-044: The system shall allow authorized users to print or export supported reports and rental documents.
+
+Acceptance criteria:
+- Provide a print or export option for supported outputs.
+- Preserve the displayed report values.
+- Ensure document labels and totals are readable.",Medium,3,functional,Done
+53,Story,47,DR-06 Reports that match the records,"As a business owner, I want to have totals calculated from the saved records, so that I can trust the numbers.
+
+Requirement FR-045: The system shall keep dashboard and report information consistent with saved business records.
+
+Acceptance criteria:
+- Read current saved vehicle, booking, payment, and expense data.
+- Recalculate totals when source records are updated.
+- Display the selected time period and data context clearly.",High,2,functional,Done
+54,Epic,,Non-Functional Requirements,,High,,,In Progress
+55,Story,54,NFR-01 Browser Compatibility,"The system shall work on major modern web browsers.
+
+Acceptance criteria:
+- Main pages load on each supported browser.
+- Forms, menus, and tables display correctly.
+
+Now: Works in Chromium, which Chrome and Edge use. Firefox and Safari are not tested yet.",High,3,nfr,In Progress
+56,Story,54,NFR-02 Performance,"The system shall retrieve and display requested vehicle, booking, customer, and payment details within three seconds under normal operating conditions.
+
+Acceptance criteria:
+- Common searches complete within 3 seconds in the agreed test environment.
+- No unnecessary page delay occurs during routine operations.
+
+Now: Every page tested opened in less than 1 second with the sample data.",High,3,nfr,Done
+57,Story,54,NFR-03 Authentication,"The system shall require valid login credentials before restricted information or functions can be accessed.
+
+Acceptance criteria:
+- Invalid credentials are rejected.
+- Restricted pages cannot be opened without authentication.
+
+Now: Tests open each restricted page without signing in.",High,2,nfr,Done
+58,Story,54,NFR-04 Authorization,"The system shall prevent users from performing actions outside their assigned role or permissions.
+
+Acceptance criteria:
+- User permissions are checked for restricted actions.
+- Unauthorized access attempts are denied.
+
+Now: Tests open owner pages as staff, and office pages as a customer.",High,3,nfr,Done
+59,Story,54,NFR-05 Data Confidentiality,"The system shall protect confidential customer and business information from unauthorized access.
+
+Acceptance criteria:
+- Restricted information is visible only to permitted roles.
+- Communication with the hosted application uses an appropriate secure channel.
+
+Now: Private records are limited by role. HTTPS is needed when the system is hosted.",High,5,nfr,In Progress
+60,Story,54,NFR-06 Usability,"The system shall provide a clear and accessible interface suitable for rental owners and employees with basic computer knowledge.
+
+Acceptance criteria:
+- Menus and labels are understandable.
+- Common tasks can be completed without unnecessary navigation.
+- Validation messages explain how to correct an input.
+
+Now: Clear labels and messages are used. A trial with real users is still needed.",High,5,nfr,In Progress
+61,Story,54,NFR-07 Data Integrity,"The system shall maintain consistent vehicle availability, booking details, payment records, and linked rental information.
+
+Acceptance criteria:
+- Overlapping confirmed bookings are rejected.
+- Required relationships are preserved.
+- Invalid mandatory values are not saved.
+
+Now: Twenty confirmations at the same moment gave one booking.",High,5,nfr,Done
+62,Story,54,NFR-08 Availability,"The system shall remain accessible during the rental business's regular operating hours, excluding scheduled maintenance periods.
+
+Acceptance criteria:
+- The hosted application is monitored during agreed operating hours.
+- Planned maintenance is scheduled and communicated.
+
+Now: The system is not hosted yet.",High,5,nfr,To Do
+63,Story,54,NFR-09 Reliability,"The system shall preserve successfully completed booking, rental, return, and payment records during normal operation.
+
+Acceptance criteria:
+- Saved records remain retrievable.
+- A successful save is confirmed to the user.
+- Failed operations do not create misleading success messages.
+
+Now: Related changes are saved together, or not at all.",High,3,nfr,Done
+64,Story,54,NFR-10 Backup and Recovery,"The system shall support regular database backups so that important business information can be restored when required.
+
+Acceptance criteria:
+- Backups can be created at the configured interval.
+- Backup files can be accessed by authorized technical staff.
+- Restoration is tested according to the maintenance plan.
+
+Now: Backup and restore commands are tested.",Medium,3,nfr,Done
+65,Story,54,NFR-11 Responsive Interface,"The system interface shall adapt to supported desktop, tablet, and smartphone screen sizes.
+
+Acceptance criteria:
+- Page content adjusts to the screen width.
+- Text and buttons remain readable and usable.
+- Tables remain accessible through responsive layout or scrolling.
+
+Now: Office and customer pages are checked at phone width (390 pixels).",Medium,5,nfr,Done
+66,Story,54,NFR-12 Maintainability,"The system shall be organized so that technical staff can identify and correct software and database errors.
+
+Acceptance criteria:
+- Application modules have a clear structure.
+- Errors can be reviewed through appropriate logs or messages.
+- Changes can be tested without disrupting unrelated functions.
+
+Now: Each function has its own file, and errors are kept in a log.",Medium,3,nfr,Done
+67,Story,54,NFR-13 Reporting Accuracy,"Monthly and yearly reports shall use recorded rental income and business expense data and display correct totals for the selected period.
+
+Acceptance criteria:
+- Report totals match the underlying transaction records.
+- The selected date range is visible.
+- Profit/loss calculations apply the documented business rule.
+
+Now: A test compares the report with the saved records.",High,3,nfr,Done
+68,Story,54,NFR-14 Error Handling,"The system shall display understandable error messages when an operation fails or required information is invalid.
+
+Acceptance criteria:
+- Messages identify the problem in clear language.
+- Messages do not expose passwords or sensitive technical details.
+- Users are informed when a save or payment operation is unsuccessful.
+
+Now: Forms say what is wrong. Error pages hide technical details.",Medium,2,nfr,Done
+69,Story,54,NFR-15 Auditability,"The system shall retain relevant dates and references for important booking, rental, payment, return, and maintenance activities.
+
+Acceptance criteria:
+- Important records show creation or transaction dates.
+- Updated records retain the information needed to review their history.
+- Authorized users can retrieve relevant transaction references.
+
+Now: Vehicle and booking changes keep their date and user.",Medium,3,nfr,Done
+70,Epic,,"Assignment 3: design, tools and screens",,High,,,In Progress
+71,Task,70,Design the mock screens for all user stories,,Medium,,assignment-3,Done
+72,Task,70,Import the screens into Figma and link the prototype,,Medium,,assignment-3,Done
+73,Task,70,Create the GitHub repository and add team members,,Medium,,assignment-3,Done
+74,Task,70,Write the README and project documentation,,Medium,,assignment-3,Done
+75,Task,70,Create the Slack workspace and channels,,Medium,,assignment-3,Done
+76,Task,70,Create the Jira project and import the backlog,,Medium,,assignment-3,Done
+77,Task,70,Create the SQLite database with sample data,,Medium,,assignment-3,Done
+78,Task,70,Build the website,,Medium,,assignment-3,Done
+79,Task,70,Write automated tests,,Medium,,assignment-3,Done
+80,Task,70,Update the SRS document to version 1.1,,Medium,,assignment-3,Done
+81,Task,70,"Invite the instructor to Jira, Slack, GitHub and Figma",,Medium,,assignment-3,Done
+82,Task,70,Connect a real payment provider,,Medium,,assignment-3,To Do
+83,Task,70,Test in Firefox and Safari,,Medium,,assignment-3,To Do
+84,Task,70,Ask first-time users to make a booking and note problems,,Medium,,assignment-3,To Do
+85,Task,70,Host the website with HTTPS,,Medium,,assignment-3,To Do
+86,Task,70,Each member posts an update in Slack,,Medium,,assignment-3,To Do
+87,Task,70,Each member reviews two mock screens,,Medium,,assignment-3,To Do
+88,Task,70,Each member commits a change from their own GitHub account,,Medium,,assignment-3,To Do
+89,Task,70,Practise the viva as a team,,Medium,,assignment-3,To Do
