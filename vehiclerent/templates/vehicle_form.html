@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key %}
+{% block title %}{{ 'Edit' if current else 'Add' }} vehicle{% endblock %}
+{% block page %}<div class="narrow"><div class="head"><h1>{{ 'Edit ' ~ current.reg_no if current else 'Add vehicle' }}</h1></div>
+<form method="post" class="panel" novalidate>{{ key() }}<div class="fields">
+{{ field(form, 'reg_no', 'Registration number', hint='Like LEA-1234') }}{{ pick(form, 'type', 'Type', types, first='Choose') }}
+{{ field(form, 'make', 'Make') }}{{ field(form, 'model', 'Model') }}{{ field(form, 'year', 'Year', 'number') }}{{ pick(form, 'colour', 'Colour', colours) }}
+{{ field(form, 'seats', 'Seats', 'number') }}{{ pick(form, 'gearbox', 'Gearbox', gearboxes) }}
+{{ field(form, 'daily_rate', 'Rate for one day (Rs)', 'number') }}{{ field(form, 'deposit', 'Refundable deposit (Rs)', 'number') }}{{ field(form, 'odometer', 'Odometer (km)', 'number') }}
+<div class="wide tick"><input type="checkbox" id="out_of_service" name="out_of_service" value="1"{{ ' checked' if form.values.get('out_of_service') }}><label for="out_of_service">Not in service. Customers cannot book it.</label></div>
+</div><div class="actions" style="margin-top:20px"><button class="btn">Save vehicle</button><a href="{{ url_for('fleet.vehicle', vehicle_id=current.id) if current else url_for('fleet.vehicles') }}">Cancel</a></div></form></div>{% endblock %}

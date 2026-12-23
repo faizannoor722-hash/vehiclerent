@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "parts.html" import state %}
+{% block title %}Vehicles{% endblock %}
+{% block page %}<div class="head"><h1>Vehicles</h1>{% if g.user.role == 'owner' %}<a class="btn" href="{{ url_for('fleet.vehicle_form') }}">Add vehicle</a>{% endif %}</div>
+<form class="filters" method="get"><div class="field grow"><label for="q">Number, make or model</label><input id="q" name="q" value="{{ q }}"></div>
+<div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">All types</option>{% for t in types %}<option{{ ' selected' if t == kind }}>{{ t }}</option>{% endfor %}</select></div>
+<div class="field"><label for="status">Status</label><select id="status" name="status"><option value="">All statuses</option>{% for s in statuses %}<option{{ ' selected' if s == status }}>{{ s }}</option>{% endfor %}</select></div><button class="btn plain">Search</button></form>
+<div class="list scroll">{% if vehicles %}<table><thead><tr><th>Number</th><th>Vehicle</th><th>Type</th><th class="num">Rate for a day</th><th class="num">Odometer</th><th>Status</th></tr></thead><tbody>
+{% for v in vehicles %}<tr><td><a class="plate" href="{{ url_for('fleet.vehicle', vehicle_id=v.id) }}">{{ v.reg_no }}</a></td><td>{{ v.make }} {{ v.model }}, {{ v.year }}</td><td>{{ v.type }}</td><td class="num">{{ v.daily_rate|rs }}</td><td class="num">{{ '{:,}'.format(v.odometer) }} km</td><td>{{ state(v.status) }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">No vehicle matches this search.</p>{% endif %}</div>{% endblock %}

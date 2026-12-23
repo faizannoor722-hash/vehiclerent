@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key, plate %}
+{% block title %}{{ 'Maintenance record' if current else 'Add maintenance' }}{% endblock %}
+{% block page %}<div class="narrow"><div class="head"><h1>{{ 'Maintenance record' if current else 'Add maintenance' }}</h1></div><form method="post" class="panel" novalidate>{{ key() }}<div class="fields">
+{% if current %}<p class="wide">{{ plate(current) }} {{ current.make }} {{ current.model }}</p>{% else %}{% set cars = [] %}{% for v in vehicles %}{% set _ = cars.append((v.id, v.reg_no ~ ', ' ~ v.make ~ ' ' ~ v.model)) %}{% endfor %}{{ pick(form, 'vehicle_id', 'Vehicle', cars, first='Choose', wide=true) }}{% endif %}
+{{ pick(form, 'type', 'Type', types) }}{{ field(form, 'provider', 'Workshop') }}{{ field(form, 'description', 'What needs to be done', wide=true) }}{{ field(form, 'starts_on', 'Start date', 'date') }}{{ field(form, 'expected_end', 'Expected end date', 'date') }}
+{{ pick(form, 'status', 'Status', ['Scheduled', 'In progress', 'Completed'], hint='In progress keeps the vehicle out of every search until it is completed') }}{{ field(form, 'cost', 'Cost (Rs)', 'number', hint='Estimate until the work is completed') }}
+<h2 class="wide" style="margin:4px 0 0">When the work is completed</h2>{{ field(form, 'completed_on', 'Completion date', 'date') }}{{ field(form, 'work_done', 'Work done') }}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save maintenance</button><a href="{{ url_for('maintenance.work_list') }}">Cancel</a></div></form></div>{% endblock %}

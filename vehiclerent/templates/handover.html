@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key, plate %}
+{% block title %}Handover {{ b.ref }}{% endblock %}
+{% block page %}<div class="narrow"><div class="head"><h1>Hand over vehicle</h1></div><p style="margin-bottom:16px">{{ plate(b) }} {{ b.make }} {{ b.model }} to {{ b.name }}, {{ b.ref }}. Expected return {{ b.return_at|time }}.</p>
+{% if money.balance > 0 or money.held < money.deposit %}<p class="note problem">Still to collect: {% if money.balance > 0 %}{{ money.balance|rs }} rental{% endif %}{% if money.balance > 0 and money.held < money.deposit %} and {% endif %}{% if money.held < money.deposit %}{{ (money.deposit - money.held)|rs }} deposit{% endif %}. <a href="{{ url_for('payments.record', booking_id=b.id) }}">Record a payment</a></p>{% endif %}
+<form method="post" class="panel" novalidate>{{ key() }}<div class="fields">{{ field(form, 'at', 'Handover time', 'datetime-local', wide=true) }}{{ field(form, 'odometer', 'Odometer (km)', 'number') }}{{ pick(form, 'fuel', 'Fuel', fuel) }}{{ field(form, 'notes', 'Condition and any marks', 'area', wide=true) }}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save handover</button><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">Cancel</a></div></form></div>{% endblock %}

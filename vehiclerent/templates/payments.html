@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "parts.html" import state %}
+{% block title %}Payments{% endblock %}
+{% block page %}<div class="head"><h1>Payments</h1></div>
+<form class="filters" method="get"><div class="field grow"><label for="q">Receipt, booking, customer or vehicle</label><input id="q" name="q" value="{{ q }}"></div><div class="field"><label for="from">From</label><input type="date" id="from" name="from" value="{{ start }}"></div><div class="field"><label for="to">To</label><input type="date" id="to" name="to" value="{{ end }}"></div><button class="btn plain">Search</button></form>
+<div class="list scroll">{% if payments %}<table><thead><tr><th>Receipt</th><th>Date</th><th>Booking</th><th>Customer</th><th>For</th><th>Method</th><th class="num">Amount</th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{% if p.status == 'Successful' %}<a href="{{ url_for('payments.receipt', payment_id=p.id) }}">{{ p.receipt_no }}</a>{% else %}{{ state('Failed') }}{% endif %}</td><td>{{ p.paid_at|date }}</td><td><a href="{{ url_for('bookings.booking', booking_id=p.booking_id) }}">{{ p.ref }}</a></td><td>{{ p.name }}</td><td>{{ p.kind }}</td><td>{{ p.method }}</td><td class="num">{{ '-' if 'refund' in p.kind }}{{ p.amount|rs }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="empty">No payment matches this search.</p>{% endif %}</div>
+{% if payments|length == 300 %}<p class="soft" style="margin-top:10px">The latest 300 payments are shown. Use the dates to see older ones.</p>{% endif %}{% endblock %}

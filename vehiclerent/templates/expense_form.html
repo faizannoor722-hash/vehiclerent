@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key %}
+{% block title %}{{ 'Edit' if current else 'Add' }} expense{% endblock %}
+{% block page %}<div class="narrow"><div class="head"><h1>{{ 'Edit expense' if current else 'Add expense' }}</h1></div><form method="post" class="panel" novalidate>{{ key() }}<div class="fields">{{ field(form, 'spent_on', 'Date', 'date') }}{{ pick(form, 'category', 'Category', categories, first='Choose') }}{{ field(form, 'description', 'Description', wide=true) }}{{ field(form, 'amount', 'Amount (Rs)', 'number') }}{% set cars = [] %}{% for v in vehicles %}{% set _ = cars.append((v.id, v.reg_no ~ ', ' ~ v.make ~ ' ' ~ v.model)) %}{% endfor %}{{ pick(form, 'vehicle_id', 'Vehicle', cars, first='No vehicle') }}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save expense</button><a href="{{ url_for('expenses.expenses') }}">Cancel</a></div></form></div>{% endblock %}

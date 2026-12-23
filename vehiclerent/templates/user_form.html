@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key %}
+{% block title %}Staff account{% endblock %}
+{% block page %}<div class="narrow"><div class="head"><h1>{{ 'Edit ' ~ user.full_name if user else 'Add account' }}</h1></div><form method="post" class="panel" novalidate>{{ key() }}<div class="fields">{{ field(form, 'full_name', 'Full name') }}{{ field(form, 'username', 'Username') }}{{ pick(form, 'role', 'Role', [('staff', 'Staff'), ('owner', 'Owner')]) }}{{ field(form, 'password', 'New password' if user else 'Password', 'password', hint='Leave empty to keep the old one' if user else 'At least 8 characters with a letter and a number') }}
+{% if user %}<div class="wide tick"><input type="checkbox" id="active" name="active" value="1"{{ ' checked' if form.values.get('active', 1) and (request.method == 'GET' or request.form.get('active')) }}><label for="active">This person can sign in</label></div>{% endif %}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save account</button><a href="{{ url_for('accounts.users') }}">Cancel</a></div></form></div>{% endblock %}

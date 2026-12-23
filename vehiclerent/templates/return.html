@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, key, plate %}
+{% block title %}Return {{ b.ref }}{% endblock %}
+{% block page %}<div class="head"><h1>Return vehicle</h1></div><p style="margin-bottom:16px">{{ plate(b) }} {{ b.make }} {{ b.model }} from {{ b.name }}, {{ b.ref }}</p>
+<div class="two"><form method="post" class="panel" novalidate>{{ key() }}<div class="fields">{{ field(form, 'at', 'Return time', 'datetime-local', wide=true) }}{{ field(form, 'odometer', 'Odometer (km)', 'number') }}{{ pick(form, 'fuel', 'Fuel', fuel) }}{{ field(form, 'notes', 'Condition and any damage', 'area', wide=true) }}
+<h2 class="wide" style="margin:4px 0 0">Extra charges, if any</h2>
+{{ field(form, 'late', 'Late return (Rs)', 'number') }}{{ field(form, 'late_reason', 'Reason') }}{{ field(form, 'damage', 'Damage (Rs)', 'number') }}{{ field(form, 'damage_reason', 'Reason') }}{{ field(form, 'other', 'Other (Rs)', 'number') }}{{ field(form, 'other_reason', 'Reason') }}
+<div class="wide tick"><input type="checkbox" id="repair" name="repair" value="1"{{ ' checked' if form.values.get('repair') }}><label for="repair">It needs repair. Keep it under maintenance.</label></div></div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save return</button><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">Cancel</a></div></form>
+<section class="panel"><h2>At handover</h2><dl class="facts"><dt>Time</dt><dd>{{ a.out_at|time }}</dd><dt>Odometer</dt><dd>{{ '{:,}'.format(a.out_odometer) }} km</dd><dt>Fuel</dt><dd>{{ a.out_fuel }}</dd><dt>Condition</dt><dd>{{ a.out_notes }}</dd><dt>Agreed return</dt><dd>{{ b.return_at|time }}{% if late %}<br><span class="bad">Late</span>{% endif %}</dd><dt>Balance now</dt><dd>{{ money.balance|rs }}</dd><dt>Deposit held</dt><dd>{{ money.held|rs }}</dd></dl></section></div>{% endblock %}

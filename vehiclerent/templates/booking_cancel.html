@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "parts.html" import field, key %}
+{% block title %}Cancel {{ b.ref }}{% endblock %}
+{% block page %}<form method="post" class="panel narrow stack" novalidate>{{ key() }}<h1>Cancel {{ b.ref }}?</h1><p>{{ b.name }}, {{ b.make }} {{ b.model }} {{ b.reg_no }}, {{ b.pickup_at|time }}</p>
+{% if money.paid or money.held %}<p class="note problem" style="margin:0">{{ (money.paid + money.held)|rs }} has been paid. Record the refund after you cancel.</p>{% endif %}
+{{ field(form, 'reason', 'Reason') }}<div class="actions"><button class="btn stop">Cancel booking</button><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">Keep it</a></div></form>{% endblock %}

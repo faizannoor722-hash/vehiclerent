@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "parts.html" import field, pick, sums, key %}
+{% block title %}Record payment{% endblock %}
+{% block page %}<div class="head"><h1>Record a payment for {{ b.ref }}</h1></div><div class="two"><form method="post" class="panel" novalidate>{{ key() }}<p style="margin-bottom:16px">{{ b.name }}, {{ b.make }} {{ b.model }} {{ b.reg_no }}</p>
+<div class="fields">{% set options = [] %}{% for kind, most in limits.items() %}{% if most or form.values.get('kind') == kind %}{% set _ = options.append((kind, kind ~ ' (up to Rs ' ~ '{:,}'.format(most) ~ ')')) %}{% endif %}{% endfor %}
+{{ pick(form, 'kind', 'Payment for', options, wide=true) }}{{ field(form, 'amount', 'Amount (Rs)', 'number') }}{{ pick(form, 'method', 'Method', methods) }}{{ field(form, 'reference', 'Bank or card reference', wide=true, hint='Not needed for cash') }}</div>
+<div class="actions" style="margin-top:20px"><button class="btn">Save payment</button><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">Cancel</a></div></form>
+<section class="panel"><h2>Account now</h2>{{ sums(money) }}</section></div>{% endblock %}

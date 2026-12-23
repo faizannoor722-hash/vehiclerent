@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "parts.html" import state, plate %}
+{% block title %}Maintenance{% endblock %}
+{% block page %}<div class="head"><h1>Maintenance</h1><a class="btn" href="{{ url_for('maintenance.work_form') }}">Add maintenance</a></div>
+{% for w, warning in work if warning %}<p class="note problem">{{ w.reg_no }}: {{ w.description }}. {{ warning }}, planned for {{ w.starts_on|date }}. <a href="{{ url_for('maintenance.work_form', work_id=w.id) }}">Open</a></p>{% endfor %}
+<div class="list scroll">{% if work %}<table><thead><tr><th>Vehicle</th><th>Work</th><th>Workshop</th><th>Start</th><th>End</th><th class="num">Cost</th><th>Status</th></tr></thead><tbody>
+{% for w, warning in work %}<tr><td>{{ plate(w) }}</td><td><a href="{{ url_for('maintenance.work_form', work_id=w.id) }}">{{ w.description }}</a></td><td>{{ w.provider }}</td><td>{{ w.starts_on|date }}</td><td>{{ (w.completed_on or w.expected_end)|date }}</td><td class="num">{{ w.cost|rs if w.cost is not none else 'Not known' }}</td><td>{{ state('Overdue' if warning == 'Overdue' else w.status) }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="empty">No maintenance is recorded.</p>{% endif %}</div>{% endblock %}

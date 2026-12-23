@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "parts.html" import state, plate %}
+{% block title %}Bookings{% endblock %}
+{% block page %}<div class="head"><h1>Bookings</h1><a class="btn" href="{{ url_for('bookings.new') }}">New booking</a></div>
+<form class="filters" method="get"><div class="field grow"><label for="q">Reference, customer or vehicle number</label><input id="q" name="q" value="{{ q }}"></div><div class="field"><label for="status">Status</label><select id="status" name="status"><option value="">All statuses</option>{% for s in statuses %}<option{{ ' selected' if s == status }}>{{ s }}</option>{% endfor %}</select></div><button class="btn plain">Search</button></form>
+<div class="list scroll">{% if bookings %}<table><thead><tr><th>Booking</th><th>Customer</th><th>Vehicle</th><th>Pickup</th><th>Return</th><th class="num">Rental charge</th><th>Status</th></tr></thead><tbody>
+{% for b in bookings[:100] %}<tr><td><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">{{ b.ref }}</a></td><td>{{ b.name }}</td><td>{{ plate(b) }}</td><td>{{ b.pickup_at|time }}</td><td>{{ b.return_at|time }}</td><td class="num">{{ b.rental_fee|rs }}</td><td>{{ state('Late' if is_late(b) else b.status) }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="empty">No booking matches this search.</p>{% endif %}</div>
+{% if bookings|length > 100 %}<p class="soft" style="margin-top:10px">The first 100 of {{ bookings|length }} bookings are shown. Search to find an older one.</p>{% endif %}{% endblock %}

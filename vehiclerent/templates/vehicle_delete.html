@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "parts.html" import key, plate %}
+{% block title %}Delete {{ v.reg_no }}{% endblock %}
+{% block page %}<div class="panel narrow"><h1>Delete this vehicle?</h1><p style="margin:14px 0">{{ plate(v) }} {{ v.make }} {{ v.model }}, {{ v.year }}</p>
+{% if used %}<p class="note problem">This vehicle has booking, maintenance or expense records, so it must be kept for the reports. Mark it as not in service instead.</p><div class="actions"><a class="btn" href="{{ url_for('fleet.vehicle_form', vehicle_id=v.id) }}">Edit vehicle</a><a href="{{ url_for('fleet.vehicle', vehicle_id=v.id) }}">Go back</a></div>
+{% else %}<p style="margin-bottom:18px">It has no records yet. Deleting it cannot be undone.</p><form method="post" class="actions">{{ key() }}<button class="btn stop">Delete vehicle</button><a href="{{ url_for('fleet.vehicle', vehicle_id=v.id) }}">Keep it</a></form>{% endif %}</div>{% endblock %}

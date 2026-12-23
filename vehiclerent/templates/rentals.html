@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "parts.html" import state, plate %}
+{% block title %}Vehicles out{% endblock %}
+{% block page %}<div class="head"><h1>Vehicles out</h1></div><div class="list scroll">{% if rentals %}<table><thead><tr><th>Vehicle</th><th>Customer</th><th>Handed over</th><th>Expected return</th><th class="num">Balance</th><th></th></tr></thead><tbody>
+{% for b, late, money in rentals %}<tr><td>{{ plate(b) }} {{ b.model }}</td><td><a href="{{ url_for('bookings.booking', booking_id=b.id) }}">{{ b.name }}</a><br>{{ b.phone }}</td><td>{{ b.out_at|time }}</td><td>{{ b.return_at|time }}{% if late %}<br>{{ state('Late') }}{% endif %}</td><td class="num">{{ money.balance|rs }}</td><td><a class="btn plain" href="{{ url_for('rentals.take_back', booking_id=b.id) }}">Return</a></td></tr>{% endfor %}</tbody></table>{% else %}<p class="empty">Every vehicle is back.</p>{% endif %}</div>{% endblock %}
