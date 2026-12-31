@@ -1,0 +1,15 @@
+name: Check live deployment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://faizannoor.pythonanywhere.com
+    steps:
+      - name: Check site is live
+        run: curl --fail --retry 3 https://faizannoor.pythonanywhere.com
